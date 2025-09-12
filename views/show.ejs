@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= car.name %></title> 
+   <link rel="stylesheet" href="/stylesheets/style.css" />
+
+  </head>
+  <body>
+<a class="fruits-index-link" href="/cars">
+   <div class="index-link-text">Back to Cars</div>
+ </a>
+ <div class="fruit-details">
+    <h1><%= car.name %></h1>
+  <%  if(car.description){ %>
+        <p><%=car.description %></p>
+  <%  } else { %>
+        <p >This car has no description!</p>
+  <%  } %>
+</div>
+
+<div class="fruit-actions">
+<form action="/cars/<%=car._id%>?_method=DELETE" method="POST">
+  <button class="delete-button" type="submit">Delete <%= car.name %></button>
+</form>
+
+<a class="edit-link" href="/cars/<%= car._id %>/edit">
+ <div class="edit-text">Edit <%= car.name %></div>
+</a> 
+</div>
+  </body>
+</html>
